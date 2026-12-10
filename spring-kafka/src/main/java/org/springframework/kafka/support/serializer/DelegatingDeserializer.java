@@ -206,8 +206,7 @@ public class DelegatingDeserializer implements Deserializer<Object> {
 			this.delegates.put(key, deserializer);
 			return deserializer;
 		}
-		catch (IllegalStateException | ClassNotFoundException | LinkageError e) {
-			this.delegates.put(key, Serdes.serdeFrom(byte[].class).deserializer());
+		catch (IllegalStateException | IllegalArgumentException | ClassNotFoundException | LinkageError e) {
 			return null;
 		}
 	}
